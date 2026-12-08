@@ -25,7 +25,7 @@
 
   /* ---------- presentation pages (sized for a projector) ---------- */
   .page { position:fixed; top:var(--nav); left:0; right:0; bottom:0; overflow:auto; background:var(--paper); z-index:10; display:none; }
-  body[data-tab=task] #p-task, body[data-tab=method] #p-method, body[data-tab=results] #p-results { display:block; }
+  body[data-tab=task] #p-task, body[data-tab=method] #p-method, body[data-tab=results] #p-results, body[data-tab=numbers] #p-numbers { display:block; }
   .wrap { max-width:1700px; margin:0 auto; padding:40px 40px 90px; }
   .eyebrow { font-size:17px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--blue); margin:0 0 8px; }
   .page h1 { font-size:50px; letter-spacing:-0.8px; margin:0 0 24px; line-height:1.12; }
@@ -64,6 +64,13 @@
   .fix::before { content:"→ "; }
 
   /* ---------- live demo (the original viewer) ---------- */
+  table.defs td { vertical-align:top; font-size:21px; line-height:1.4; }
+  table.defs td:nth-child(2), table.defs td:nth-child(3) { text-align:left; }
+  table.defs td:first-child { font-weight:700; white-space:nowrap; }
+  table.defs td:last-child { white-space:nowrap; }
+  table.defs td:nth-child(2) { color:var(--sub); width:22%; }
+  table.defs th:nth-child(2), table.defs th:nth-child(3) { text-align:left; }
+
   .pushbtn { display:flex; flex-direction:column; align-items:center; line-height:1.15; background:#FFF4EC !important; border-color:#F1CDB9 !important; color:#B54A14 !important; font-weight:600; }
   .pushbtn.strong { background:#FBE3D3 !important; }
   .pushbtn small { font-size:13px; font-weight:500; color:var(--sub); }
@@ -109,7 +116,8 @@
     <button class="tab" role="tab" data-tab="task"><span class="n">1</span>Task</button>
     <button class="tab" role="tab" data-tab="method"><span class="n">2</span>Method</button>
     <button class="tab" role="tab" data-tab="results"><span class="n">3</span>Step by step</button>
-    <button class="tab" role="tab" data-tab="demo"><span class="n">4</span>Live demo</button>
+    <button class="tab" role="tab" data-tab="numbers"><span class="n">4</span>Ours vs. GT</button>
+    <button class="tab" role="tab" data-tab="demo"><span class="n">5</span>Live demo</button>
   </div>
 </nav>
 
@@ -203,10 +211,58 @@
     <p class="cap">Same recipe for horse, cow and zebra &nbsp;·&nbsp; solid: physics &nbsp;·&nbsp; translucent blue: artist</p></figure>
 
   <div class="card orange" style="margin-top:40px"><h3>Limitation: running</h3><p>Gallop not learned yet (future work)</p></div>
+  <button class="demo-btn" data-goto="numbers">Ours vs. ground truth →</button>
+</div></section>
+
+<!-- ======================= 4 · OURS VS GROUND TRUTH ======================= -->
+<section class="page" id="p-numbers"><div class="wrap">
+  <p class="eyebrow">4 · Results in numbers</p>
+  <h1>Ours vs. ground truth</h1>
+  <div class="grid g4">
+    <div class="card"><div class="big">5–7 <small>cm</small></div><p>from the ground truth after 4 s</p></div>
+    <div class="card"><div class="big">0.9×</div><p>the ground-truth stride</p></div>
+    <div class="card"><div class="big">±3 %</div><p>walking speed</p></div>
+    <div class="card"><div class="big">0 %</div><p>stop-and-go</p></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:34px">
+    <figure><h3>Horse</h3><video src="assets/horse_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
+    <figure><h3>Cow</h3><video src="assets/cow_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
+    <figure><h3>Zebra</h3><video src="assets/zebra_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
+  </div>
+  <p class="cap">Solid: ours (physics) &nbsp;·&nbsp; translucent blue: ground truth (GT) = the artist's walk cycle, carried forward at its own speed</p>
+
+  <h2>Metrics (4 s replay)</h2>
+  <table class="t">
+    <tr><th>Animal</th><th></th><th>Tracking (cm)</th><th>Stride</th><th>Foot motion r</th><th>Speed (m/s)</th><th>Surge</th><th>Jitter (m/s²)</th></tr>
+    <tr class="final"><td>Horse</td><td>ours</td><td>7.0</td><td>0.90</td><td>0.93</td><td>0.33</td><td>0.06</td><td>0.82</td></tr>
+    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.32</td><td>0.09</td><td>0.73</td></tr>
+    <tr class="final sep"><td>Cow</td><td>ours</td><td>5.3</td><td>0.91</td><td>0.95</td><td>0.28</td><td>0.08</td><td>0.87</td></tr>
+    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.27</td><td>0.09</td><td>0.49</td></tr>
+    <tr class="final sep"><td>Zebra</td><td>ours</td><td>5.3</td><td>0.93</td><td>0.91</td><td>0.33</td><td>0.05</td><td>0.86</td></tr>
+    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.33</td><td>0.08</td><td>0.77</td></tr>
+  </table>
+
+  <h2>How each metric is computed</h2>
+  <p style="margin:-4px 0 18px">Each controller walks for 4 s from rest. The GT is the artist's in-place cycle, moved forward at its implied speed from where the body starts. Both are sampled every 20 ms.</p>
+  <table class="t defs">
+    <tr><th>Metric</th><th>Question</th><th>How it is computed</th><th>Ideal</th></tr>
+    <tr><td>Tracking</td><td>How far from the artist?</td><td>Distance of every lattice node (773 for the horse) to the same node in the GT, root-mean-square over all nodes and all frames of the 4 s</td><td>0 cm</td></tr>
+    <tr><td>Stride</td><td>Are the steps long enough?</td><td>Fore–aft position of the foot nodes, relative to the body's centre; median swing (max − min) per node; ours ÷ the artist's</td><td>1</td></tr>
+    <tr><td>Foot motion r</td><td>Do the feet move like the artist's?</td><td>Correlation between our and the artist's foot trajectories (relative to the body, mean pose removed), over all foot nodes and frames</td><td>1</td></tr>
+    <tr><td>Speed</td><td>Does it walk at the right pace?</td><td>Ours: distance the centre of mass moves forward ÷ 4 s. GT: one stride per cycle, i.e. the artist's stride ÷ cycle period</td><td>= GT</td></tr>
+    <tr><td>Surge / stop</td><td>Steady, or stop-and-go?</td><td>Forward speed in sliding 0.1 s windows. Surge = its standard deviation ÷ its mean. Stop = share of windows slower than half the mean</td><td>GT / 0 %</td></tr>
+    <tr><td>Jitter</td><td>Does the body shake?</td><td>Acceleration of the torso nodes (top 40 % of the body), keeping only 3–15 Hz (vibration, not the gait), root-mean-square</td><td>GT</td></tr>
+  </table>
+  <p class="cap" style="text-align:left">Foot nodes = the bottom nodes of the four legs. Stride and foot motion use 0.25–2 s; surge and stop skip the first 1 s, jitter the first 0.5 s (the start from rest).</p>
+
+  <h2>Speed and footstep over time</h2>
+  <figure><img src="assets/vs_gt.png" alt="Forward speed and front-foot motion over 4 s, ours against the ground truth, for horse, cow and zebra"></figure>
+  <p class="cap">Top: forward speed in 0.1 s windows · bottom: front foot, fore–aft relative to the body</p>
   <button class="demo-btn" data-goto="demo">Live demo →</button>
 </div></section>
 
-<!-- ======================= 4 · LIVE DEMO (viewer) ======================= -->
+<!-- ======================= 5 · LIVE DEMO (viewer) ======================= -->
 <div class="panel">
   <h1>Live demo</h1>
   <p class="lead">Trained controllers, simulated live in the browser.</p>
@@ -257,9 +313,9 @@
 </div>
 <div class="legend">Solid: physics · translucent blue: artist. <span style="color:#D9622B;font-weight:600">Orange arrow</span>: a push, a sudden sideways shove of the whole body; arrow length = push strength.</div>
 <script>
-  // tabs: 1-4 / arrow keys / buttons; the simulation pauses while a slide tab is shown (see app.js)
+  // tabs: 1-5 / arrow keys / buttons; the simulation pauses while a slide tab is shown (see app.js)
   (function () {
-    const order = ["task", "method", "results", "demo"];
+    const order = ["task", "method", "results", "numbers", "demo"];
     function go(t) {
       if (!order.includes(t)) return;
       document.body.dataset.tab = t;
@@ -271,8 +327,8 @@
     window.addEventListener("keydown", (e) => {
       if (e.target.closest && e.target.closest("input, select, textarea")) return;
       const i = order.indexOf(document.body.dataset.tab);
-      if (/^[1-4]$/.test(e.key)) go(order[+e.key - 1]);
-      else if (e.key === "ArrowRight" && i < 3) go(order[i + 1]);
+      if (/^[1-5]$/.test(e.key)) go(order[+e.key - 1]);
+      else if (e.key === "ArrowRight" && i < order.length - 1) go(order[i + 1]);
       else if (e.key === "ArrowLeft" && i > 0) go(order[i - 1]);
     });
     go(location.hash.slice(1) || "task");
