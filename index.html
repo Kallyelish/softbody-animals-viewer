@@ -148,74 +148,43 @@
       <ul><li>Match the artist</li><li>Steady speed, posture, smoothness</li></ul></div>
   </div>
 
-  <h2>How the design evolved</h2>
-  <table class="t">
-    <tr><th>Version</th><th style="text-align:left">Change</th><th style="text-align:left">Fixed</th></tr>
-    <tr><td>v5</td><td style="text-align:left">tensor muscles + feedback</td><td style="text-align:left">short stride (27 → 9 cm)</td></tr>
-    <tr><td>v6</td><td style="text-align:left">rigid trunk + damping</td><td style="text-align:left">shaking (jitter 4.2 → 0.9)</td></tr>
-    <tr class="final"><td>final</td><td style="text-align:left">0.1 s speed term, posture stages, pushes</td><td style="text-align:left">stop-and-go, falling</td></tr>
-  </table>
-  <h2>Fine-tuning stages 3–8</h2>
-  <figure><img src="assets/chain.png" alt="Metrics over fine-tuning stages"></figure>
-  <h2>Stop-and-go → steady speed</h2>
-  <figure><img src="assets/speed.png" alt="Forward speed before and after the speed term" style="max-width:1200px;margin:0 auto"></figure>
 </div></section>
 
 <!-- ======================= 3 · RESULTS ======================= -->
 <section class="page" id="p-results"><div class="wrap">
   <p class="eyebrow">3 · Results</p>
-  <h1>Three animals walk like their animations</h1>
+  <h1>Ours vs. ground truth</h1>
   <div class="grid g4">
-    <div class="card"><div class="big">5–7 <small>cm</small></div><p>from the artist after 4 s</p></div>
-    <div class="card"><div class="big">0.9×</div><p>the artist's stride</p></div>
+    <div class="card"><div class="big">5–7 <small>cm</small></div><p>from the ground truth after 4 s</p></div>
+    <div class="card"><div class="big">0.9×</div><p>the ground-truth stride</p></div>
+    <div class="card"><div class="big">±3 %</div><p>walking speed</p></div>
     <div class="card"><div class="big">0 %</div><p>stop-and-go</p></div>
-    <div class="card"><div class="big">2.5×</div><p>real time in the browser</p></div>
   </div>
 
-  <h2>Final vs. artist</h2>
-  <table class="t">
-    <tr><th>Animal</th><th></th><th>Tracking (cm) ↓</th><th>Stride → 1</th><th>Jitter</th><th>Surge</th><th>Stop</th></tr>
-    <tr class="final"><td>Horse</td><td>final</td><td>6.8</td><td>0.89</td><td>0.78</td><td>0.07</td><td>0 %</td></tr>
-    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>0.73</td><td>0.09</td><td>0 %</td></tr>
-    <tr class="final sep"><td>Cow</td><td>final</td><td>5.1</td><td>0.91</td><td>0.87</td><td>0.09</td><td>0 %</td></tr>
-    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>0.49</td><td>0.09</td><td>0 %</td></tr>
-    <tr class="final sep"><td>Zebra</td><td>final</td><td>6.0</td><td>0.91</td><td>1.03</td><td>0.09</td><td>0 %</td></tr>
-    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>0.77</td><td>0.08</td><td>0 %</td></tr>
-  </table>
-
-  <h2>Every version</h2>
-  <figure><img src="assets/results.png" alt="Headline metrics per version for horse, cow and zebra">
-    <p class="cap">Blue = final · dashed = artist</p></figure>
-
-  <h2>Before and after</h2>
-  <p class="cap" style="margin-bottom:14px">artist &nbsp;|&nbsp; earlier version &nbsp;|&nbsp; final</p>
-  <div class="grid">
-    <figure><h3>Horse</h3><video src="assets/horse_compare.mp4" autoplay controls loop muted playsinline></video></figure>
-    <figure><h3>Cow</h3><video src="assets/cow_compare.mp4" autoplay controls loop muted playsinline></video></figure>
-    <figure><h3>Zebra</h3><video src="assets/zebra_compare.mp4" autoplay controls loop muted playsinline></video></figure>
+  <div class="grid g3" style="margin-top:34px">
+    <figure><h3>Horse</h3><video src="assets/horse_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
+    <figure><h3>Cow</h3><video src="assets/cow_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
+    <figure><h3>Zebra</h3><video src="assets/zebra_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
   </div>
+  <p class="cap">Solid: ours (physics) &nbsp;·&nbsp; translucent blue: ground truth (artist)</p>
 
-  <h2>Robust to pushes</h2>
+  <h2>Metrics (4 s replay)</h2>
   <table class="t">
-    <tr><th>Fall rate</th><th>push 0.2 m/s</th><th>0.3</th><th>0.4</th><th>0.5</th><th>2 pushes</th></tr>
-    <tr><td>Horse, before</td><td>0 %</td><td>15 %</td><td>45 %</td><td>83 %</td><td>75 %</td></tr>
-    <tr class="final"><td>Horse, push-trained</td><td>0 %</td><td>0 %</td><td>0 %</td><td>18 %</td><td>0 %</td></tr>
-    <tr class="sep"><td>Zebra, before</td><td>25 %</td><td>30 %</td><td>40 %</td><td>38 %</td><td>63 %</td></tr>
-    <tr class="final"><td>Zebra, push-trained</td><td>0 %</td><td>5 %</td><td>5 %</td><td>10 %</td><td>0 %</td></tr>
-    <tr class="sep"><td>Cow</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td></tr>
+    <tr><th>Animal</th><th></th><th>Tracking (cm)</th><th>Stride</th><th>Foot motion r</th><th>Speed (m/s)</th><th>Surge</th><th>Jitter</th></tr>
+    <tr class="final"><td>Horse</td><td>ours</td><td>7.0</td><td>0.90</td><td>0.93</td><td>0.33</td><td>0.06</td><td>0.82</td></tr>
+    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.32</td><td>0.09</td><td>0.73</td></tr>
+    <tr class="final sep"><td>Cow</td><td>ours</td><td>5.3</td><td>0.91</td><td>0.95</td><td>0.28</td><td>0.08</td><td>0.87</td></tr>
+    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.27</td><td>0.09</td><td>0.49</td></tr>
+    <tr class="final sep"><td>Zebra</td><td>ours</td><td>5.3</td><td>0.93</td><td>0.91</td><td>0.33</td><td>0.05</td><td>0.86</td></tr>
+    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.33</td><td>0.08</td><td>0.77</td></tr>
   </table>
 
-  <div class="grid g2" style="margin-top:20px">
-    <div class="card"><h2 style="margin-top:0">New animal: zebra</h2>
-      <p>Same recipe, trained from scratch</p>
-      <table class="t" style="margin-top:12px">
-        <tr><th style="text-align:left">Zebra</th><th>Tracking</th></tr>
-        <tr><td>reuse horse controller</td><td>13.6 cm</td></tr>
-        <tr class="final"><td>trained from scratch</td><td>6.0 cm</td></tr>
-      </table></div>
-    <div class="card orange"><h2 style="margin-top:0">Limitation: running</h2>
-      <p>Gallop has a flight phase → gradients become chaotic. Future work.</p>
-      <figure style="margin-top:10px"><video src="assets/zebra_run_attempt.mp4" controls loop muted playsinline preload="metadata"></video></figure></div>
+  <h2>Speed and footstep over time</h2>
+  <figure><img src="assets/vs_gt.png" alt="Forward speed and front-foot motion over 4 s, ours against the ground truth, for horse, cow and zebra"></figure>
+
+  <div class="grid g2" style="margin-top:44px">
+    <div class="card blue"><h3>Robust to pushes</h3><p>No falls at the default push, even twice in a row</p></div>
+    <div class="card orange"><h3>Limitation: running</h3><p>Gallop not learned yet (future work)</p></div>
   </div>
   <button class="demo-btn" data-goto="demo">Live demo →</button>
 </div></section>
