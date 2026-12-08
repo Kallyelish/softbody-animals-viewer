@@ -53,7 +53,27 @@
   table.t tr.sep td { border-top:2px solid var(--line); }
   .demo-btn { display:inline-block; margin-top:36px; padding:16px 28px; border-radius:12px; background:var(--blue); color:#fff; font-size:24px; border:none; cursor:pointer; }
 
+  .stage { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:34px; align-items:center; margin:0 0 34px;
+           background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .stage figure video { border:none; }
+  .stage h3 { font-size:32px !important; margin:0 0 16px !important; }
+  .stage p { margin:10px 0; }
+  .good::before { content:"✓ "; color:#1E6B49; font-weight:700; }
+  .bad::before { content:"✗ "; color:#B54A14; font-weight:700; }
+  .fix { color:var(--blue) !important; font-weight:600; }
+  .fix::before { content:"→ "; }
+
   /* ---------- live demo (the original viewer) ---------- */
+  .pushbtn { display:flex; flex-direction:column; align-items:center; line-height:1.15; background:#FFF4EC !important; border-color:#F1CDB9 !important; color:#B54A14 !important; font-weight:600; }
+  .pushbtn.strong { background:#FBE3D3 !important; }
+  .pushbtn small { font-size:13px; font-weight:500; color:var(--sub); }
+  #pushHud { position:fixed; left:50%; top:calc(var(--nav) + 18px); transform:translateX(-50%); background:rgba(255,248,242,0.96); border:2px solid var(--orange);
+             border-radius:14px; padding:12px 22px; text-align:center; opacity:0; transition:opacity 0.35s; pointer-events:none; z-index:15; }
+  #pushHud.on { opacity:1; }
+  #pushHud .ph-title { font-size:15px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--orange); }
+  #pushHud .ph-body { font-size:21px; color:var(--ink); margin-top:4px; }
+  body:not([data-tab=demo]) #pushHud { display:none; }
+
   body:not([data-tab=demo]) .panel, body:not([data-tab=demo]) .stats, body:not([data-tab=demo]) .legend { display:none; }
   .panel { position:fixed; top:calc(var(--nav) + 16px); left:16px; width:370px; max-height:calc(100vh - var(--nav) - 32px); overflow:auto; background:var(--panel);
            border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:0 6px 24px rgba(20,33,61,0.10); }
@@ -88,7 +108,7 @@
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="task"><span class="n">1</span>Task</button>
     <button class="tab" role="tab" data-tab="method"><span class="n">2</span>Method</button>
-    <button class="tab" role="tab" data-tab="results"><span class="n">3</span>Results</button>
+    <button class="tab" role="tab" data-tab="results"><span class="n">3</span>Step by step</button>
     <button class="tab" role="tab" data-tab="demo"><span class="n">4</span>Live demo</button>
   </div>
 </nav>
@@ -119,14 +139,6 @@
     <div class="card"><h3>Must keep going</h3><p>longer than training, even when pushed</p></div>
   </div>
 
-  <h2>Evaluation (4 s replay vs. the artist)</h2>
-  <table class="t">
-    <tr><th>Metric</th><th style="text-align:left">Measures</th><th>Ideal</th></tr>
-    <tr><td>Tracking error</td><td style="text-align:left">distance to the artist's motion (cm)</td><td>0</td></tr>
-    <tr><td>Stride</td><td style="text-align:left">step length ÷ artist's</td><td>1</td></tr>
-    <tr><td>Jitter</td><td style="text-align:left">body shaking (m/s²)</td><td>artist</td></tr>
-    <tr><td>Surge / stop</td><td style="text-align:left">speed variation / stop-and-go</td><td>artist / 0</td></tr>
-  </table>
 </div></section>
 
 <!-- ======================= 2 · METHOD ======================= -->
@@ -150,42 +162,47 @@
 
 </div></section>
 
-<!-- ======================= 3 · RESULTS ======================= -->
+<!-- ======================= 3 · STEP BY STEP ======================= -->
 <section class="page" id="p-results"><div class="wrap">
-  <p class="eyebrow">3 · Results</p>
-  <h1>Ours vs. ground truth</h1>
-  <div class="grid g4">
-    <div class="card"><div class="big">5–7 <small>cm</small></div><p>from the ground truth after 4 s</p></div>
-    <div class="card"><div class="big">0.9×</div><p>the ground-truth stride</p></div>
-    <div class="card"><div class="big">±3 %</div><p>walking speed</p></div>
-    <div class="card"><div class="big">0 %</div><p>stop-and-go</p></div>
+  <p class="eyebrow">3 · Results, step by step</p>
+  <h1>Four training steps, each fixing what the last got wrong</h1>
+  <p class="cap" style="text-align:left;margin:0 0 26px">Horse &nbsp;·&nbsp; solid: physics &nbsp;·&nbsp; translucent blue: the artist's animation</p>
+
+  <div class="stage">
+    <figure><video src="assets/stage_s1.mp4" autoplay loop muted playsinline></video></figure>
+    <div><p class="k">Step 1</p><h3>Imitate muscles</h3>
+      <p class="bad">Trained on only 2 s: walks too fast, then falls over</p>
+      <p class="fix">Next: 3 s rollouts + the artist's speed per step</p></div>
+  </div>
+  <div class="stage">
+    <figure><video src="assets/stage_s2.mp4" autoplay loop muted playsinline></video></figure>
+    <div><p class="k">Step 2</p><h3>Match speed</h3>
+      <p class="good">Keeps pace with the artist</p>
+      <p class="bad">Stop-and-go inside every step, short steps, body bobs</p>
+      <p class="fix">Next: refine the gait</p></div>
+  </div>
+  <div class="stage">
+    <figure><video src="assets/stage_s8.mp4" autoplay loop muted playsinline></video></figure>
+    <div><p class="k">Step 3</p><h3>Refine gait</h3>
+      <p class="good">Steady speed (every 0.1 s)</p>
+      <p class="good">Longer steps (leg pose)</p>
+      <p class="good">Calm body (posture, raised gradually)</p>
+      <p class="bad">A push knocks it over</p>
+      <p class="fix">Next: train with random pushes</p></div>
   </div>
 
-  <div class="grid g3" style="margin-top:34px">
-    <figure><h3>Horse</h3><video src="assets/horse_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
-    <figure><h3>Cow</h3><video src="assets/cow_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
-    <figure><h3>Zebra</h3><video src="assets/zebra_vs_gt.mp4" autoplay loop muted playsinline></video></figure>
+  <h2>Step 4 · Resist pushes: the same push</h2>
+  <p class="cap" style="text-align:left;margin:-6px 0 14px">Both are shoved sideways at 1.5 s, 0.4 m/s (about the walking speed)</p>
+  <div class="grid g2">
+    <figure><video src="assets/stage_s8push.mp4" autoplay loop muted playsinline></video><p class="cap">Before step 4: falls</p></figure>
+    <figure><video src="assets/stage_ppush.mp4" autoplay loop muted playsinline></video><p class="cap">After step 4: recovers</p></figure>
   </div>
-  <p class="cap">Solid: ours (physics) &nbsp;·&nbsp; translucent blue: ground truth (artist)</p>
 
-  <h2>Metrics (4 s replay)</h2>
-  <table class="t">
-    <tr><th>Animal</th><th></th><th>Tracking (cm)</th><th>Stride</th><th>Foot motion r</th><th>Speed (m/s)</th><th>Surge</th><th>Jitter</th></tr>
-    <tr class="final"><td>Horse</td><td>ours</td><td>7.0</td><td>0.90</td><td>0.93</td><td>0.33</td><td>0.06</td><td>0.82</td></tr>
-    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.32</td><td>0.09</td><td>0.73</td></tr>
-    <tr class="final sep"><td>Cow</td><td>ours</td><td>5.3</td><td>0.91</td><td>0.95</td><td>0.28</td><td>0.08</td><td>0.87</td></tr>
-    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.27</td><td>0.09</td><td>0.49</td></tr>
-    <tr class="final sep"><td>Zebra</td><td>ours</td><td>5.3</td><td>0.93</td><td>0.91</td><td>0.33</td><td>0.05</td><td>0.86</td></tr>
-    <tr class="artist"><td></td><td>GT</td><td>0</td><td>1</td><td>1</td><td>0.33</td><td>0.08</td><td>0.77</td></tr>
-  </table>
+  <h2>Final: all three animals</h2>
+  <figure><video src="assets/all3_ghost.mp4" autoplay loop muted playsinline></video>
+    <p class="cap">Same recipe for horse, cow and zebra &nbsp;·&nbsp; solid: physics &nbsp;·&nbsp; translucent blue: artist</p></figure>
 
-  <h2>Speed and footstep over time</h2>
-  <figure><img src="assets/vs_gt.png" alt="Forward speed and front-foot motion over 4 s, ours against the ground truth, for horse, cow and zebra"></figure>
-
-  <div class="grid g2" style="margin-top:44px">
-    <div class="card blue"><h3>Robust to pushes</h3><p>No falls at the default push, even twice in a row</p></div>
-    <div class="card orange"><h3>Limitation: running</h3><p>Gallop not learned yet (future work)</p></div>
-  </div>
+  <div class="card orange" style="margin-top:40px"><h3>Limitation: running</h3><p>Gallop not learned yet (future work)</p></div>
   <button class="demo-btn" data-goto="demo">Live demo →</button>
 </div></section>
 
@@ -195,7 +212,11 @@
   <p class="lead">Trained controllers, simulated live in the browser.</p>
   <select id="animal" aria-label="Animal"></select>
   <div class="row" style="margin-top:10px">
-    <button id="play" class="primary">Pause</button><button id="reset">Reset</button><button id="push">Push</button>
+    <button id="play" class="primary">Pause</button><button id="reset">Reset</button>
+  </div>
+  <div class="sec">Push the animal</div>
+  <div class="row">
+    <button id="push" class="pushbtn">Push<small>0.2 m/s</small></button><button id="pushStrong" class="pushbtn strong">Strong push<small>0.4 m/s</small></button>
   </div>
   <div class="sec">View</div>
   <label for="viewMode">Body</label>
@@ -203,6 +224,7 @@
   <label for="ghost">Artist animation</label>
   <select id="ghost"><option value="beside">Beside (translucent)</option><option value="overlay">Overlaid</option><option value="off">Hidden</option></select>
   <div class="check"><input type="checkbox" id="follow" checked><label for="follow" style="margin:0">Camera follows the animal</label></div>
+  <div hidden>
   <label for="playback">Playback speed <span id="playbackVal"></span></label>
   <input type="range" id="playback" min="0.1" max="2" step="0.05" value="1">
   <div class="sec">Physics (trained at the defaults)</div>
@@ -219,10 +241,12 @@
   <label for="ctrlRate">Controller update</label>
   <select id="ctrlRate"><option value="1">every 1 ms (as trained)</option><option value="2" selected>every 2 ms</option><option value="5">every 5 ms</option></select>
   <div class="row" style="margin-top:10px"><button id="defaults">Restore defaults</button></div>
+  </div>
   <div id="err"></div>
   <div id="info"></div>
-  <div class="keys">Drag to orbit · scroll to zoom · Space play/pause · R reset · P push · 1–4 switch tabs</div>
+  <div class="keys">Drag to orbit · scroll to zoom · Space pause · R reset · P push · Shift+P strong push</div>
 </div>
+<div id="pushHud"><div class="ph-title">Push</div><div class="ph-body"></div></div>
 <div class="stats">
   <div>Simulated time <b id="tSim">0</b></div>
   <div>Distance walked <b id="dist">0</b></div>
@@ -231,7 +255,7 @@
   <div>Simulation speed <b id="rt">–</b></div>
   <div>Frame rate <b id="fps">–</b></div>
 </div>
-<div class="legend">Solid: physics · translucent blue: artist. Lattice view: blue = compressed, orange = stretched.</div>
+<div class="legend">Solid: physics · translucent blue: artist. <span style="color:#D9622B;font-weight:600">Orange arrow</span>: a push, a sudden sideways shove of the whole body; arrow length = push strength.</div>
 <script>
   // tabs: 1-4 / arrow keys / buttons; the simulation pauses while a slide tab is shown (see app.js)
   (function () {
@@ -630,6 +654,7 @@
   const meshV = vao(meshProg, [["aPos", 3], ["aNrm", 3], ["aCol", 3]]);
   const ghostV = vao(meshProg, [["aPos", 3], ["aNrm", 3], ["aCol", 3]]);
   const lineV = vao(lineProg, [["aPos", 3], ["aCol", 3]]);
+  const arrowV = vao(meshProg, [["aPos", 3], ["aNrm", 3], ["aCol", 3]]);
   const groundV = vao(groundProg, [["aXZ", 2]]);
   gl.bindBuffer(gl.ARRAY_BUFFER, groundV.bufs.aXZ);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-60, -60, 60, -60, 60, 60, -60, -60, 60, 60, -60, 60]), gl.STATIC_DRAW);
@@ -639,11 +664,66 @@
   let running = true, simWall = 0, lastFrame = performance.now(), camT = [0, 0.35, 0], camInit = true;
   let az = 0.6, el = 0.28, dist = 4.2, dragging = null;
   const speedHist = [];
+  // ---------- push effect: an arrow flies in, hits the body (the push is applied then), stays, fades ----------
+  const PUSH_IN = 400, PUSH_HOLD = 2200, PUSH_FADE = 3000;        // ms
+  let pushFx = null;
+  function startPush(p) {
+    if (pushFx && performance.now() - pushFx.t0 < PUSH_IN) return;
+    const s = Math.cos(az) > 0 ? -1 : 1;               // push away from the camera, so the arrow is in view
+    const d = [0, 0.5, s], n = Math.hypot(...d);
+    pushFx = { t0: performance.now(), p, s, d: d.map((x) => x / n), applied: false, contact: null };
+    $("pushHud").querySelector(".ph-body").innerHTML =
+      `<b>${p.toFixed(1)} m/s</b> sideways, from its ${s > 0 ? "left" : "right"} (+${(0.5 * p).toFixed(2)} m/s up)<br>` +
+      `a sudden shove of the <b>whole body</b> &nbsp;·&nbsp; walking speed is ${sim.refSpeed.toFixed(2)} m/s`;
+    $("pushHud").classList.add("on");
+  }
+  function pushContact() {                                         // where the arrow tip touches the body side
+    const c = sim.com(), d = pushFx.d; let hw = 0;
+    for (let i = 0; i < sim.N; i++) hw = Math.max(hw, Math.abs(sim.x[3 * i + 2] - c[2]));
+    return [c[0], c[1], c[2] - Math.sign(d[2]) * (hw + 0.03)];
+  }
+  function updatePush(now) {                                       // returns [alpha, flash] for drawing
+    if (!pushFx) return [0, 0];
+    const e = now - pushFx.t0;
+    if (!pushFx.applied && e >= PUSH_IN) {
+      pushFx.contact = pushContact(); const p = pushFx.p;
+      sim.push(0, 0.5 * p, pushFx.s * p); pushFx.applied = true;
+    }
+    if (e > PUSH_FADE) { pushFx = null; $("pushHud").classList.remove("on"); return [0, 0]; }
+    const alpha = e < PUSH_HOLD ? 1 : 1 - (e - PUSH_HOLD) / (PUSH_FADE - PUSH_HOLD);
+    const flash = e >= PUSH_IN ? Math.max(0, 0.45 * (1 - (e - PUSH_IN) / 600)) : 0;
+    return [alpha, flash];
+  }
+  function arrowMesh(tip, d, len, out) {                           // shaft + cone along d, ending at tip
+    const SEG = 14, r = 0.028, rh = 0.075, lh = 0.17;
+    let ax = Math.abs(d[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const e1 = [d[1] * ax[2] - d[2] * ax[1], d[2] * ax[0] - d[0] * ax[2], d[0] * ax[1] - d[1] * ax[0]];
+    let l = Math.hypot(...e1); for (let k = 0; k < 3; k++) e1[k] /= l;
+    const e2 = [d[1] * e1[2] - d[2] * e1[1], d[2] * e1[0] - d[0] * e1[2], d[0] * e1[1] - d[1] * e1[0]];
+    const at = (base, rad, a) => base.map((b, k) => b + rad * (Math.cos(a) * e1[k] + Math.sin(a) * e2[k]));
+    const tail = tip.map((t, k) => t - d[k] * len), neck = tip.map((t, k) => t - d[k] * lh);
+    const P = [], Nn = [];
+    const tri = (a, b, c, n) => { P.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) Nn.push(...n); };
+    for (let i = 0; i < SEG; i++) {
+      const a0 = (2 * Math.PI * i) / SEG, a1 = (2 * Math.PI * (i + 1)) / SEG, am = (a0 + a1) / 2;
+      const rn = [0, 1, 2].map((k) => Math.cos(am) * e1[k] + Math.sin(am) * e2[k]);
+      const t0 = at(tail, r, a0), t1 = at(tail, r, a1), n0 = at(neck, r, a0), n1 = at(neck, r, a1);
+      tri(t0, t1, n1, rn); tri(t0, n1, n0, rn);                               // shaft
+      tri(tail, t1, t0, d.map((x) => -x));                                     // tail cap
+      const h0 = at(neck, rh, a0), h1 = at(neck, rh, a1);
+      const cn = [0, 1, 2].map((k) => 0.9 * rn[k] + 0.44 * d[k]);
+      tri(h0, h1, tip, cn); tri(neck, h1, h0, d.map((x) => -x));               // cone + its base
+    }
+    out.pos = new Float32Array(P); out.nrm = new Float32Array(Nn);
+    out.col = new Float32Array(P.length).map((_, i) => [0.86, 0.26, 0.05][i % 3]);
+    return P.length / 3;
+  }
+  const arrowBuf = {};
   const LIGHT = (() => { const l = [0.45, 0.85, 0.55], n = Math.hypot(...l); return l.map((x) => x / n); })();
   const SKY = [0.93, 0.94, 0.95];
 
   function load(name) {
-    sim = new SoftSim.Animal(DATA[name]);
+    sim = new SoftSim.Animal(DATA[name]); pushFx = null; $("pushHud").classList.remove("on");
     sim.ctrlEvery = +$("ctrlRate").value;
     applyParams();
     const F = sim.faces.length / 3;
@@ -740,6 +820,7 @@
 
   function draw() {
     resize();
+    const [pAlpha, pFlash] = updatePush(performance.now());
     const ghostMode = $("ghost").value, view = $("viewMode").value;
     const c = sim.com();
     const gz = ghostMode === "beside" ? -0.9 : 0;
@@ -782,7 +863,8 @@
     gl.uniform1f(meshProg.u.uShadow, 0);
 
     if (view !== "lattice") {
-      gl.uniform3f(meshProg.u.uOffset, 0, 0, 0); gl.uniform1f(meshProg.u.uAlpha, 1); gl.uniform1f(meshProg.u.uTintAmt, 0);
+      gl.uniform3f(meshProg.u.uOffset, 0, 0, 0); gl.uniform1f(meshProg.u.uAlpha, 1);
+      gl.uniform3f(meshProg.u.uTint, 1.0, 0.45, 0.12); gl.uniform1f(meshProg.u.uTintAmt, pFlash);
       gl.bindVertexArray(meshV.v); gl.drawArrays(gl.TRIANGLES, 0, nTri);
     }
     if (view !== "mesh") {
@@ -808,6 +890,20 @@
       gl.depthMask(false); gl.bindVertexArray(ghostV.v); gl.drawArrays(gl.TRIANGLES, 0, nTri); gl.depthMask(true);
       gl.disable(gl.BLEND);
     }
+    if (pushFx && pAlpha > 0) {
+      const e = performance.now() - pushFx.t0, d = pushFx.d;
+      const contact = pushFx.contact || pushContact();
+      const gap = e < PUSH_IN ? 0.6 * (1 - e / PUSH_IN) ** 2 : 0;             // flies in, then rests where it hit
+      const tip = contact.map((x, k) => x - d[k] * gap);
+      const n = arrowMesh(tip, d, 0.3 + 1.5 * pushFx.p, arrowBuf);           // length grows with push strength
+      for (const [name, a] of [["aPos", arrowBuf.pos], ["aNrm", arrowBuf.nrm], ["aCol", arrowBuf.col]]) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, arrowV.bufs[name]); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW);
+      }
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform3f(meshProg.u.uOffset, 0, 0, 0); gl.uniform1f(meshProg.u.uAlpha, pAlpha); gl.uniform1f(meshProg.u.uTintAmt, 0);
+      gl.bindVertexArray(arrowV.v); gl.drawArrays(gl.TRIANGLES, 0, n);
+      gl.disable(gl.BLEND);
+    }
     gl.bindVertexArray(null);
   }
 
@@ -824,13 +920,14 @@
   sel.addEventListener("change", () => { $("err").textContent = ""; load(sel.value); });
   $("play").addEventListener("click", () => { running = !running; $("play").textContent = running ? "Pause" : "Play"; lastFrame = performance.now(); });
   $("reset").addEventListener("click", () => { $("err").textContent = ""; load(sel.value); });
-  $("push").addEventListener("click", () => { const s = Math.random() < 0.5 ? -1 : 1, p = +$("pushStr").value; sim.push(0, 0.5 * p, s * p); });
+  $("push").addEventListener("click", () => startPush(0.2));
+  $("pushStrong").addEventListener("click", () => startPush(0.4));
   $("defaults").addEventListener("click", () => {
     $("gravity").value = 9.8; $("friction").value = 1; $("damping").value = 80; $("muscle").value = 1; $("playback").value = 1; $("pushStr").value = 0.2; applyParams();
   });
   for (const id of ["gravity", "friction", "damping", "muscle", "playback", "pushStr"]) $(id).addEventListener("input", applyParams);
   $("ctrlRate").addEventListener("change", () => { sim.ctrlEvery = +$("ctrlRate").value; });
-  window.addEventListener("keydown", (e) => { if (document.body.dataset.tab && document.body.dataset.tab !== "demo") return; if (e.code === "Space") { e.preventDefault(); $("play").click(); } if (e.key === "r") $("reset").click(); if (e.key === "p") $("push").click(); });
+  window.addEventListener("keydown", (e) => { if (document.body.dataset.tab && document.body.dataset.tab !== "demo") return; if (e.code === "Space") { e.preventDefault(); $("play").click(); } if (e.key === "r") $("reset").click(); if (e.key === "p") $("push").click(); if (e.key === "P") $("pushStrong").click(); });
 
   // URL options, e.g. viewer.html?animal=cow&view=lattice&ghost=off
   const qs = new URLSearchParams(location.search);
@@ -843,6 +940,7 @@
     while (sim.t < T) { sim.step(); if (sim.stepCount % 20 === 0) { const c = sim.com(); speedHist.push([sim.t, c[0]]); if (speedHist.length > 60) speedHist.shift(); } }
     simWall = sim.t; stepMsAvg = (performance.now() - t0) / sim.stepCount; camInit = true;
   }
+  if (qs.get("push")) setTimeout(() => startPush(+qs.get("push")), +(qs.get("pushAt") || 500));   // for screenshots
   requestAnimationFrame(frame);
 })();
 </script>
