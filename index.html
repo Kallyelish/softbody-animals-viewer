@@ -6,7 +6,7 @@
 <title>Soft-body animals · real-time viewer</title>
 <style>
   :root { --ink:#14213D; --sub:#4A5568; --line:#D9DCE2; --blue:#1F64B8; --blue-bg:#E8F0FB; --orange:#D9622B; --orange-bg:#FBEDE5;
-          --panel:rgba(253,252,249,0.94); --paper:#F6F5F1; --nav:56px; }
+          --panel:rgba(253,252,249,0.94); --paper:#F6F5F1; --nav:70px; }
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; background:#EEF0F2; font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); }
   #view { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; cursor:grab; }
@@ -15,76 +15,68 @@
   /* ---------- top navigation ---------- */
   nav { position:fixed; top:0; left:0; right:0; height:var(--nav); z-index:20; display:flex; align-items:center; gap:22px; padding:0 24px;
         background:rgba(253,252,249,0.97); border-bottom:1px solid var(--line); }
-  nav .brand { font-weight:700; font-size:16px; letter-spacing:-0.2px; white-space:nowrap; }
+  nav .brand { font-weight:700; font-size:22px; letter-spacing:-0.2px; white-space:nowrap; }
   nav .brand span { color:var(--sub); font-weight:500; margin-left:8px; }
   nav .tabs { display:flex; gap:4px; margin-left:auto; }
-  nav button.tab { flex:none; font-size:14.5px; padding:8px 16px; border-radius:9px; border:1px solid transparent; background:transparent; color:var(--sub); cursor:pointer; }
-  nav button.tab .n { display:inline-block; width:20px; height:20px; line-height:20px; border-radius:50%; background:#E6E8EC; color:var(--sub); font-size:12px; margin-right:7px; text-align:center; }
+  nav button.tab { flex:none; font-size:20px; padding:9px 18px; border-radius:9px; border:1px solid transparent; background:transparent; color:var(--sub); cursor:pointer; }
+  nav button.tab .n { display:inline-block; width:26px; height:26px; line-height:26px; border-radius:50%; background:#E6E8EC; color:var(--sub); font-size:15px; margin-right:7px; text-align:center; }
   nav button.tab[aria-selected=true] { background:var(--blue-bg); color:var(--blue); border-color:#C9DBF3; font-weight:600; }
   nav button.tab[aria-selected=true] .n { background:var(--blue); color:#fff; }
 
-  /* ---------- presentation pages ---------- */
+  /* ---------- presentation pages (sized for a projector) ---------- */
   .page { position:fixed; top:var(--nav); left:0; right:0; bottom:0; overflow:auto; background:var(--paper); z-index:10; display:none; }
   body[data-tab=task] #p-task, body[data-tab=method] #p-method, body[data-tab=results] #p-results { display:block; }
-  .wrap { max-width:1240px; margin:0 auto; padding:36px 32px 80px; }
-  .eyebrow { font-size:12.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--blue); margin:0 0 6px; }
-  .page h1 { font-size:36px; letter-spacing:-0.6px; margin:0 0 10px; line-height:1.15; }
-  .page h2 { font-size:25px; letter-spacing:-0.3px; margin:46px 0 6px; }
-  .page h3 { font-size:17px; margin:0 0 8px; }
-  .page p, .page li { font-size:16.5px; line-height:1.55; color:#26324A; }
-  .lede { font-size:19px !important; color:var(--sub) !important; max-width:900px; margin:0 0 22px; }
-  .cap { font-size:14px !important; color:var(--sub) !important; margin:8px 2px 0; line-height:1.45 !important; }
-  .grid { display:grid; gap:18px; }
+  .wrap { max-width:1700px; margin:0 auto; padding:40px 40px 90px; }
+  .eyebrow { font-size:17px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--blue); margin:0 0 8px; }
+  .page h1 { font-size:50px; letter-spacing:-0.8px; margin:0 0 24px; line-height:1.12; }
+  .page h2 { font-size:36px; letter-spacing:-0.4px; margin:56px 0 16px; }
+  .page h3 { font-size:26px; margin:0 0 8px; }
+  .page p, .page li { font-size:24px; line-height:1.45; color:#26324A; }
+  .cap { font-size:20px !important; color:var(--sub) !important; margin:10px 2px 0; text-align:center; }
+  .grid { display:grid; gap:22px; }
   .g2 { grid-template-columns:repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns:repeat(3, minmax(0,1fr)); } .g4 { grid-template-columns:repeat(4, minmax(0,1fr)); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 26px; }
   .card.blue { background:var(--blue-bg); border-color:#C9DBF3; } .card.orange { background:var(--orange-bg); border-color:#F1CDB9; }
-  .card p, .card li { font-size:15.5px; margin:4px 0; }
-  .card ul { margin:6px 0 0; padding-left:20px; }
-  .k { font-size:12px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; color:var(--sub); margin:0 0 6px; }
+  .card p, .card li { font-size:23px; margin:6px 0; }
+  .card ul { margin:6px 0 0; padding-left:26px; }
+  .k { font-size:18px !important; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--sub) !important; margin:0 0 8px !important; }
   figure { margin:0; }
   figure img, figure video { width:100%; display:block; border-radius:12px; border:1px solid var(--line); background:#fff; }
-  .big { font-size:34px; font-weight:700; letter-spacing:-0.5px; color:var(--blue); line-height:1.1; }
-  .big small { font-size:15px; color:var(--sub); font-weight:500; letter-spacing:0; }
-  table.t { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; }
-  table.t th, table.t td { padding:9px 12px; text-align:right; border-bottom:1px solid #ECEEF1; font-variant-numeric:tabular-nums; }
-  table.t th { background:#F2F3F5; color:var(--sub); font-weight:600; font-size:13.5px; }
+  .big { font-size:60px; font-weight:700; letter-spacing:-1px; color:var(--blue); line-height:1.05; }
+  .big small { font-size:28px; color:var(--sub); font-weight:600; letter-spacing:0; }
+  table.t { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:24px; }
+  table.t th, table.t td { padding:12px 18px; text-align:right; border-bottom:1px solid #ECEEF1; font-variant-numeric:tabular-nums; }
+  table.t th { background:#F2F3F5; color:var(--sub); font-weight:600; font-size:20px; }
   table.t th:first-child, table.t td:first-child { text-align:left; }
-  table.t tr.final td { background:var(--blue-bg); font-weight:600; color:var(--ink); }
+  table.t tr.final td { background:var(--blue-bg); font-weight:700; color:var(--ink); }
   table.t tr.artist td { color:var(--sub); font-style:italic; }
   table.t tr.sep td { border-top:2px solid var(--line); }
-  table.t td.good { color:#1E6B49; }
-  .formula { font-family:"Cambria Math", "STIX Two Math", Georgia, serif; font-size:16.5px; }
-  .pill { display:inline-block; padding:2px 10px; border-radius:20px; background:#EEF0F3; color:var(--sub); font-size:13px; margin-right:6px; }
-  .demo-btn { display:inline-block; margin-top:14px; padding:10px 18px; border-radius:10px; background:var(--blue); color:#fff; font-size:15px; border:none; cursor:pointer; }
-  .note { border-left:3px solid var(--orange); padding:4px 0 4px 14px; }
-  .steps { counter-reset:s; list-style:none; padding:0; margin:0; }
-  .steps li { counter-increment:s; position:relative; padding-left:34px; margin:10px 0; }
-  .steps li::before { content:counter(s); position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; background:var(--blue); color:#fff; font-size:13px; font-weight:700; text-align:center; line-height:24px; }
+  .demo-btn { display:inline-block; margin-top:36px; padding:16px 28px; border-radius:12px; background:var(--blue); color:#fff; font-size:24px; border:none; cursor:pointer; }
 
   /* ---------- live demo (the original viewer) ---------- */
   body:not([data-tab=demo]) .panel, body:not([data-tab=demo]) .stats, body:not([data-tab=demo]) .legend { display:none; }
-  .panel { position:fixed; top:calc(var(--nav) + 16px); left:16px; width:300px; max-height:calc(100vh - var(--nav) - 32px); overflow:auto; background:var(--panel);
+  .panel { position:fixed; top:calc(var(--nav) + 16px); left:16px; width:370px; max-height:calc(100vh - var(--nav) - 32px); overflow:auto; background:var(--panel);
            border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:0 6px 24px rgba(20,33,61,0.10); }
-  .panel h1 { font-size:17px; margin:0 0 2px; letter-spacing:-0.2px; }
-  .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.4; }
-  .sec { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--blue); margin:14px 0 6px; }
-  .panel label { display:flex; justify-content:space-between; align-items:center; font-size:13px; margin:6px 0 2px; }
+  .panel h1 { font-size:24px; margin:0 0 2px; letter-spacing:-0.2px; }
+  .lead { font-size:16px; color:var(--sub); margin:0 0 12px; line-height:1.4; }
+  .sec { font-size:14px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--blue); margin:14px 0 6px; }
+  .panel label { display:flex; justify-content:space-between; align-items:center; font-size:17px; margin:6px 0 2px; }
   .panel label span { color:var(--sub); font-variant-numeric:tabular-nums; }
   input[type=range] { width:100%; accent-color:var(--blue); }
-  select { width:100%; font-size:13px; padding:5px 6px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+  select { width:100%; font-size:17px; padding:5px 6px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
   .row { display:flex; gap:6px; }
-  .panel button { flex:1; font-size:13px; padding:7px 0; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  .panel button { flex:1; font-size:18px; padding:9px 0; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
   .panel button.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
   .panel button:hover { filter:brightness(0.97); }
-  .check { display:flex; gap:8px; align-items:center; font-size:13px; margin-top:8px; }
+  .check { display:flex; gap:8px; align-items:center; font-size:17px; margin-top:8px; }
   .stats { position:fixed; right:16px; top:calc(var(--nav) + 16px); background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 16px;
-           font-size:13px; min-width:210px; box-shadow:0 6px 24px rgba(20,33,61,0.10); }
+           font-size:19px; min-width:290px; box-shadow:0 6px 24px rgba(20,33,61,0.10); }
   .stats div { display:flex; justify-content:space-between; gap:16px; margin:3px 0; }
   .stats b { font-weight:600; font-variant-numeric:tabular-nums; }
-  .legend { position:fixed; right:16px; bottom:16px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:12px; color:var(--sub); max-width:340px; line-height:1.45; }
+  .legend { position:fixed; right:16px; bottom:16px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:18px; color:var(--sub); max-width:440px; line-height:1.45; }
   #err { color:#B54A14; font-size:12.5px; margin-top:8px; min-height:1em; }
-  #info { font-size:11.5px; color:var(--sub); margin-top:10px; line-height:1.4; }
-  .keys { font-size:11.5px; color:var(--sub); margin-top:8px; }
+  #info { font-size:14px; color:var(--sub); margin-top:10px; line-height:1.4; }
+  .keys { font-size:14px; color:var(--sub); margin-top:8px; }
   @media (max-width: 900px) { .g2, .g3, .g4 { grid-template-columns:1fr; } nav .brand span { display:none; } }
 </style>
 </head>
@@ -104,40 +96,36 @@
 <!-- ======================= 1 · TASK ======================= -->
 <section class="page" id="p-task"><div class="wrap">
   <p class="eyebrow">1 · Task</p>
-  <h1>From an artist's walk cycle to a physically simulated animal</h1>
-  <p class="lede">Given a rigged low-poly animal and one keyframed walk cycle, make a <b>soft body</b> that walks forward with the same gait, driven only by its own <b>muscles</b>: no scripted root motion, no kinematic playback.</p>
+  <h1>From an artist's walk cycle to a walking soft body</h1>
   <figure>
     <video src="assets/all3_ghost.mp4" autoplay loop muted playsinline></video>
-    <p class="cap">Final result, 0.75× speed. Solid: the physics simulation driven by the learned muscle controller. Translucent blue: the artist's keyframed walk cycle, carried forward at its implied speed.</p>
+    <p class="cap">Solid: physics simulation &nbsp;·&nbsp; translucent blue: the artist's animation</p>
   </figure>
 
-  <h2>Input and output</h2>
-  <div class="grid g2" style="margin-top:14px">
+  <div class="grid g2" style="margin-top:34px">
     <div class="card"><p class="k">Input</p>
-      <ul><li>A low-poly mesh with a skeleton (horse, cow, zebra; Quaternius, CC0).</li>
-          <li>One <b>in-place</b> walk cycle: 1.3–1.7 s of keyframes; the animal walks on the spot, so the data contain no forward speed.</li></ul></div>
+      <ul><li>Low-poly animal mesh</li>
+          <li>One <b>in-place</b> walk cycle (no forward speed)</li></ul></div>
     <div class="card blue"><p class="k">Output</p>
-      <ul><li>A voxel mass-spring body with muscles, simulated at 1 ms steps with gravity, ground contact and friction.</li>
-          <li>A learned controller that drives the muscles so the body walks like the animation, and keeps walking.</li></ul></div>
+      <ul><li>Soft body driven only by its <b>muscles</b></li>
+          <li>Walks forward with the same gait</li></ul></div>
   </div>
 
   <h2>Why it is hard</h2>
-  <div class="grid g4" style="margin-top:14px">
-    <div class="card"><h3>Underactuated</h3><p>The body can only push on the ground. Forward motion has to come from contact and friction.</p></div>
-    <div class="card"><h3>No speed in the data</h3><p>The cycle is in place. The target speed is implied by the stride: one stride per cycle.</p></div>
-    <div class="card"><h3>Soft bodies misbehave</h3><p>Springs shake, bodies bounce and sag, and feet slide.</p></div>
-    <div class="card"><h3>It must keep going</h3><p>Trained on 3 s, judged on 4 s, shown in the viewer indefinitely, even when pushed.</p></div>
+  <div class="grid g4">
+    <div class="card"><h3>Underactuated</h3><p>moves only by pushing on the ground</p></div>
+    <div class="card"><h3>No speed in data</h3><p>speed inferred from the stride</p></div>
+    <div class="card"><h3>Soft bodies</h3><p>shake, bounce, slide</p></div>
+    <div class="card"><h3>Must keep going</h3><p>longer than training, even when pushed</p></div>
   </div>
 
-  <h2>How it is evaluated</h2>
-  <p>Each controller is replayed for 4 s and compared with the <b>ground truth</b>: the artist's cycle carried forward at its implied speed. The artist's own values come from the same code.</p>
-  <table class="t" style="margin-top:10px">
-    <tr><th>Metric</th><th style="text-align:left">Definition</th><th>Ideal</th></tr>
-    <tr><td>Tracking error</td><td style="text-align:left">RMS distance of all nodes to the ground truth over 0–4 s (cm)</td><td>0</td></tr>
-    <tr><td>Stride</td><td style="text-align:left">fore–aft foot range in the body frame, divided by the artist's</td><td>1</td></tr>
-    <tr><td>Foot r</td><td style="text-align:left">correlation of foot motion with the artist's</td><td>1</td></tr>
-    <tr><td>Jitter</td><td style="text-align:left">RMS 3–15 Hz torso acceleration (m/s²): shaking</td><td>artist's value</td></tr>
-    <tr><td>Surge, stop</td><td style="text-align:left">variation of the speed over 0.1 s windows; share of windows below half speed (stop-and-go)</td><td>artist's value, 0</td></tr>
+  <h2>Evaluation (4 s replay vs. the artist)</h2>
+  <table class="t">
+    <tr><th>Metric</th><th style="text-align:left">Measures</th><th>Ideal</th></tr>
+    <tr><td>Tracking error</td><td style="text-align:left">distance to the artist's motion (cm)</td><td>0</td></tr>
+    <tr><td>Stride</td><td style="text-align:left">step length ÷ artist's</td><td>1</td></tr>
+    <tr><td>Jitter</td><td style="text-align:left">body shaking (m/s²)</td><td>artist</td></tr>
+    <tr><td>Surge / stop</td><td style="text-align:left">speed variation / stop-and-go</td><td>artist / 0</td></tr>
   </table>
 </div></section>
 
@@ -145,129 +133,97 @@
 <section class="page" id="p-method"><div class="wrap">
   <p class="eyebrow">2 · Method</p>
   <h1>Learning muscle control through a differentiable simulator</h1>
-  <p class="lede">Only the controller θ is learned. Everything else (body, physics and objective) is a design choice, and every improvement came from redesigning those.</p>
   <figure>
-    <img src="assets/pipeline.svg" alt="Method overview: artist animation, voxel soft body, controller, differentiable simulation, objective, with the gradient path, training curriculum and outputs">
-    <p class="cap"><b>Method overview.</b> (a) The artist's in-place walk cycle defines the reference. (b) The mesh is voxelised into a mass-spring soft body with tensor muscles in the legs and a rigid trunk. (c) A small network maps a gait clock and the body's state to muscle strains. (d) A differentiable simulator runs 3,000 steps of 1 ms. (e) The loss compares the trajectory with the artist's. The gradient flows back through all 3,000 steps to the controller. (f) The same loop is run with a changing objective. (g) The results are rendered offline and simulated live in the browser.</p>
+    <img src="assets/pipeline.svg" alt="Method overview: artist animation, voxel soft body, controller, differentiable simulation, objective, gradient path, training curriculum and outputs">
   </figure>
 
-  <h2>The parts</h2>
-  <div class="grid g2" style="margin-top:14px">
+  <div class="grid g4" style="margin-top:30px">
     <div class="card"><p class="k">(b) Body</p>
-      <ul><li>The mesh is voxelised 16 voxels long: 419–500 voxels, 773–815 nodes and 6.7k–7.6k springs per animal.</li>
-          <li><b>Tensor muscles</b> in the legs. Each muscle voxel has a 6-channel strain ε, and a spring's rest length is <span class="formula">l̄ (1 + 0.2 nᵀ ε n)</span> along its direction n.</li>
-          <li>A <b>rigid trunk</b> by shape matching (Müller 2005), so the back does not wobble.</li>
-          <li>The mesh is embedded in the voxels and follows them.</li></ul></div>
-    <div class="card blue"><p class="k">(c) Controller π<sub>θ</sub></p>
-      <ul><li><b>Gait clock:</b> 4 phase-shifted sines at the cycle period.</li>
-          <li><b>Body state</b> (10 values): height, velocity, pitch, roll and yaw, their rates, and lateral drift. The loop is closed every step.</li>
-          <li>MLP with 64 hidden units and tanh, giving the strains ε for every muscle voxel. 164k parameters for the horse, 196k for the cow.</li></ul></div>
-    <div class="card"><p class="k">(d) Differentiable simulation (PyTorch)</p>
-      <ul><li>Springs with damping, penalty ground contact, Coulomb friction (μ = 1) and shape matching.</li>
-          <li>Semi-implicit Euler at Δt = 1 ms, 3,000 steps (3 s).</li>
-          <li>Back-propagation through time gives ∂L/∂θ; optimised with Adam.</li></ul></div>
-    <div class="card orange"><p class="k">(e) Objective L</p>
-      <ul><li><b>Track the artist:</b> pose and leg error against the reference.</li>
-          <li><b>Steady speed:</b> mean speed per cycle and per 0.1 s window.</li>
-          <li><b>Posture:</b> body height and pitch. <b>Foot slip.</b> <b>Smoothness:</b> high-passed torso acceleration. <b>Heading:</b> lateral drift.</li></ul></div>
+      <ul><li>Voxel mass-spring</li><li><b>Tensor muscles</b> in legs</li><li>Rigid trunk</li></ul></div>
+    <div class="card blue"><p class="k">(c) Controller</p>
+      <ul><li>Gait clock + body state</li><li>Small MLP → muscle strains</li></ul></div>
+    <div class="card"><p class="k">(d) Simulation</p>
+      <ul><li>PyTorch, 1 ms steps</li><li>Backprop through 3,000 steps</li></ul></div>
+    <div class="card orange"><p class="k">(e) Loss</p>
+      <ul><li>Match the artist</li><li>Steady speed, posture, smoothness</li></ul></div>
   </div>
 
   <h2>How the design evolved</h2>
-  <p>Each version fixed the main flaw of the one before it, measured with the metrics in tab 1.</p>
-  <table class="t" style="margin-top:10px">
-    <tr><th>Version</th><th style="text-align:left">Change</th><th style="text-align:left">Problem it solved</th></tr>
-    <tr><td>v4</td><td style="text-align:left">softer body, pitch term</td><td style="text-align:left">stiff, unnatural walk</td></tr>
-    <tr><td>v5</td><td style="text-align:left">tensor muscles + body-state feedback</td><td style="text-align:left">short stride, drift (tracking error 27 → 9 cm, horse)</td></tr>
-    <tr><td>v6</td><td style="text-align:left">rigid trunk, spring damping, jitter term</td><td style="text-align:left">shaking body (jitter 4.2 → 0.9 m/s², horse)</td></tr>
-    <tr class="final"><td>final</td><td style="text-align:left">0.1 s speed term, leg pose, posture weights raised over stages 3–8, push fine-tune</td><td style="text-align:left">stop-and-go and short stride (surge 0.87 → 0.07, stride 0.75 → 0.89); falls when pushed</td></tr>
+  <table class="t">
+    <tr><th>Version</th><th style="text-align:left">Change</th><th style="text-align:left">Fixed</th></tr>
+    <tr><td>v5</td><td style="text-align:left">tensor muscles + feedback</td><td style="text-align:left">short stride (27 → 9 cm)</td></tr>
+    <tr><td>v6</td><td style="text-align:left">rigid trunk + damping</td><td style="text-align:left">shaking (jitter 4.2 → 0.9)</td></tr>
+    <tr class="final"><td>final</td><td style="text-align:left">0.1 s speed term, posture stages, pushes</td><td style="text-align:left">stop-and-go, falling</td></tr>
   </table>
-  <div class="grid g2" style="margin-top:18px">
-    <figure><img src="assets/chain.png" alt="Metrics over fine-tuning stages"><p class="cap"><b>Fine-tuning stages 3–8.</b> Tracking error falls, stride rises to about 0.9× the artist's, surge drops at once to the artist's level, and the bounce decreases (mean ± std over seeds).</p></figure>
-    <figure><img src="assets/speed.png" alt="Forward speed before and after the speed terms"><p class="cap"><b>Stop-and-go, fixed.</b> Forward speed in 0.1 s windows. Before the 0.1 s speed term, the animals stalled and surged every cycle; now they hold the artist's speed.</p></figure>
-  </div>
+  <h2>Fine-tuning stages 3–8</h2>
+  <figure><img src="assets/chain.png" alt="Metrics over fine-tuning stages"></figure>
+  <h2>Stop-and-go → steady speed</h2>
+  <figure><img src="assets/speed.png" alt="Forward speed before and after the speed term" style="max-width:1200px;margin:0 auto"></figure>
 </div></section>
 
 <!-- ======================= 3 · RESULTS ======================= -->
 <section class="page" id="p-results"><div class="wrap">
   <p class="eyebrow">3 · Results</p>
   <h1>Three animals walk like their animations</h1>
-  <div class="grid g4" style="margin:18px 0 6px">
-    <div class="card"><div class="big">5–7 <small>cm</small></div><p>tracking error after 4 s<br>(horse 6.8, cow 5.1, zebra 6.0)</p></div>
-    <div class="card"><div class="big">0.9×</div><p>the artist's stride<br>(v4: 0.5–0.7×)</p></div>
-    <div class="card"><div class="big">0 %</div><p>stop-and-go windows<br>(v6: 25–33 %)</p></div>
-    <div class="card"><div class="big">≈ 2.5×</div><p>real time in the browser<br>(JavaScript, one thread)</p></div>
+  <div class="grid g4">
+    <div class="card"><div class="big">5–7 <small>cm</small></div><p>from the artist after 4 s</p></div>
+    <div class="card"><div class="big">0.9×</div><p>the artist's stride</p></div>
+    <div class="card"><div class="big">0 %</div><p>stop-and-go</p></div>
+    <div class="card"><div class="big">2.5×</div><p>real time in the browser</p></div>
   </div>
 
-  <h2>Final controllers against the artist</h2>
-  <p>Mean ± std over 3–4 training seeds, 4 s replay. "Artist" is the same code run on the ground-truth animation.</p>
-  <table class="t" style="margin-top:10px">
-    <tr><th>Animal</th><th></th><th>Tracking error 4 s (cm) ↓</th><th>Stride (×) → 1</th><th>Foot r → 1</th><th>Jitter (m/s²)</th><th>Surge</th><th>Stop</th><th>Speed (m/s)</th></tr>
-    <tr class="final"><td>Horse</td><td>final (n=4)</td><td>6.79 ± 0.66</td><td>0.89 ± 0.03</td><td>0.92</td><td>0.78</td><td>0.07</td><td>0 %</td><td>0.35</td></tr>
-    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>1</td><td>0.73</td><td>0.09</td><td>0 %</td><td>0.32</td></tr>
-    <tr class="final sep"><td>Cow</td><td>final (n=3)</td><td>5.09 ± 0.24</td><td>0.91 ± 0.00</td><td>0.95</td><td>0.87</td><td>0.09</td><td>0 %</td><td>0.29</td></tr>
-    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>1</td><td>0.49</td><td>0.09</td><td>0 %</td><td>0.27</td></tr>
-    <tr class="final sep"><td>Zebra</td><td>final (n=4)</td><td>5.98 ± 0.25</td><td>0.91 ± 0.01</td><td>0.90</td><td>1.03</td><td>0.09</td><td>0 %</td><td>0.35</td></tr>
-    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>1</td><td>0.77</td><td>0.08</td><td>0 %</td><td>0.33</td></tr>
+  <h2>Final vs. artist</h2>
+  <table class="t">
+    <tr><th>Animal</th><th></th><th>Tracking (cm) ↓</th><th>Stride → 1</th><th>Jitter</th><th>Surge</th><th>Stop</th></tr>
+    <tr class="final"><td>Horse</td><td>final</td><td>6.8</td><td>0.89</td><td>0.78</td><td>0.07</td><td>0 %</td></tr>
+    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>0.73</td><td>0.09</td><td>0 %</td></tr>
+    <tr class="final sep"><td>Cow</td><td>final</td><td>5.1</td><td>0.91</td><td>0.87</td><td>0.09</td><td>0 %</td></tr>
+    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>0.49</td><td>0.09</td><td>0 %</td></tr>
+    <tr class="final sep"><td>Zebra</td><td>final</td><td>6.0</td><td>0.91</td><td>1.03</td><td>0.09</td><td>0 %</td></tr>
+    <tr class="artist"><td></td><td>artist</td><td>0</td><td>1</td><td>0.77</td><td>0.08</td><td>0 %</td></tr>
   </table>
 
-  <h2>Every version, every animal</h2>
-  <figure style="margin-top:12px"><img src="assets/results.png" alt="Headline metrics per version for horse, cow and zebra">
-    <p class="cap">Headline metrics per version (dashed: the artist). The zebra was trained from scratch with the final recipe, so it has only "v6" (its stage 2) and "final". The v4 horse surge bar is cut off; its value is 2.49.</p></figure>
+  <h2>Every version</h2>
+  <figure><img src="assets/results.png" alt="Headline metrics per version for horse, cow and zebra">
+    <p class="cap">Blue = final · dashed = artist</p></figure>
 
   <h2>Before and after</h2>
-  <div class="grid g3" style="margin-top:12px">
-    <figure><video src="assets/horse_compare.mp4" controls loop muted playsinline preload="metadata"></video><p class="cap"><b>Horse:</b> artist | v5 | final.</p></figure>
-    <figure><video src="assets/cow_compare.mp4" controls loop muted playsinline preload="metadata"></video><p class="cap"><b>Cow:</b> artist | v5 | final.</p></figure>
-    <figure><video src="assets/zebra_compare.mp4" controls loop muted playsinline preload="metadata"></video><p class="cap"><b>Zebra</b> (stand-in stripe colours in this render): artist | before the stage 3–8 fine-tune | final.</p></figure>
+  <p class="cap" style="margin-bottom:14px">artist &nbsp;|&nbsp; earlier version &nbsp;|&nbsp; final</p>
+  <div class="grid">
+    <figure><h3>Horse</h3><video src="assets/horse_compare.mp4" autoplay controls loop muted playsinline></video></figure>
+    <figure><h3>Cow</h3><video src="assets/cow_compare.mp4" autoplay controls loop muted playsinline></video></figure>
+    <figure><h3>Zebra</h3><video src="assets/zebra_compare.mp4" autoplay controls loop muted playsinline></video></figure>
   </div>
-  <figure style="margin-top:18px"><img src="assets/jitter.png" alt="Torso vertical acceleration, 3 to 15 Hz band">
-    <p class="cap"><b>No more shaking.</b> Torso vertical acceleration in the 3–15 Hz band. The v5 body (all springs, light damping) vibrates; the final body follows the artist's own rhythm.</p></figure>
 
   <h2>Robust to pushes</h2>
-  <p>The controllers never saw a perturbation during training, so a push could knock them over, depending on where in the gait it landed. Fine-tuning with random sideways shoves in half of the rollouts (same objective) fixed this without hurting the walk.</p>
-  <table class="t" style="margin-top:10px">
-    <tr><th>Fall rate (40 trials across the gait cycle)</th><th>push 0.2 m/s</th><th>0.3</th><th>0.4</th><th>0.5</th><th>0.4 m/s after 8 s of walking</th><th>two 0.2 m/s pushes</th></tr>
-    <tr><td>Horse, before</td><td>0 %</td><td>15 %</td><td>45 %</td><td>83 %</td><td>70 %</td><td>12 / 16</td></tr>
-    <tr class="final"><td>Horse, push fine-tuned</td><td>0 %</td><td>0 %</td><td>0 %</td><td>18 %</td><td>13 %</td><td>0 / 16</td></tr>
-    <tr class="sep"><td>Zebra, before</td><td>25 %</td><td>30 %</td><td>40 %</td><td>38 %</td><td>33 %</td><td>10 / 16</td></tr>
-    <tr class="final"><td>Zebra, push fine-tuned</td><td>0 %</td><td>5 %</td><td>5 %</td><td>10 %</td><td>0 %</td><td>0 / 16</td></tr>
-    <tr class="sep"><td>Cow (unchanged)</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>–</td><td>0 / 16</td></tr>
+  <table class="t">
+    <tr><th>Fall rate</th><th>push 0.2 m/s</th><th>0.3</th><th>0.4</th><th>0.5</th><th>2 pushes</th></tr>
+    <tr><td>Horse, before</td><td>0 %</td><td>15 %</td><td>45 %</td><td>83 %</td><td>75 %</td></tr>
+    <tr class="final"><td>Horse, push-trained</td><td>0 %</td><td>0 %</td><td>0 %</td><td>18 %</td><td>0 %</td></tr>
+    <tr class="sep"><td>Zebra, before</td><td>25 %</td><td>30 %</td><td>40 %</td><td>38 %</td><td>63 %</td></tr>
+    <tr class="final"><td>Zebra, push-trained</td><td>0 %</td><td>5 %</td><td>5 %</td><td>10 %</td><td>0 %</td></tr>
+    <tr class="sep"><td>Cow</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td></tr>
   </table>
-  <p class="cap">Walking quality after the push fine-tune: horse tracking error at 4 s 7.0 cm (before 7.3), zebra 5.3 cm (before 5.9); stride, jitter and surge unchanged.</p>
 
-  <h2>The zebra: a new animal, trained from scratch</h2>
-  <div class="grid g2" style="margin-top:12px">
-    <div class="card"><p>The same recipe, with no animal-specific tuning, trains the zebra from scratch. That works far better than reusing the horse's controller directly:</p>
-      <table class="t" style="margin-top:8px">
-        <tr><th>Zebra</th><th>Tracking error 4 s</th><th>Stride</th><th>Surge</th></tr>
-        <tr><td>horse controller, zero-shot</td><td>13.6 cm</td><td>0.72</td><td>0.38</td></tr>
-        <tr class="final"><td>trained from scratch</td><td>6.0 cm</td><td>0.91</td><td>0.09</td></tr>
-        <tr class="artist"><td>doing nothing (muscles off)</td><td>78.7 cm</td><td>0.13</td><td>–</td></tr>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h2 style="margin-top:0">New animal: zebra</h2>
+      <p>Same recipe, trained from scratch</p>
+      <table class="t" style="margin-top:12px">
+        <tr><th style="text-align:left">Zebra</th><th>Tracking</th></tr>
+        <tr><td>reuse horse controller</td><td>13.6 cm</td></tr>
+        <tr class="final"><td>trained from scratch</td><td>6.0 cm</td></tr>
       </table></div>
-    <div class="card"><p class="k">Real time in the browser</p>
-      <ul><li>The JavaScript port of the simulator matches PyTorch within about 1 mm after 2 s.</li>
-          <li>About 2.5× real time on one CPU thread with the controller updated every 2 ms.</li>
-          <li>Updating the controller every 2 ms instead of 1 ms barely matters: tracking error 7.36 vs 7.33 cm for the horse (20 ms: 8.62).</li>
-          <li>Gravity, friction, damping and muscle strength can be changed live (tab 4).</li></ul></div>
+    <div class="card orange"><h2 style="margin-top:0">Limitation: running</h2>
+      <p>Gallop has a flight phase → gradients become chaotic. Future work.</p>
+      <figure style="margin-top:10px"><video src="assets/zebra_run_attempt.mp4" controls loop muted playsinline preload="metadata"></video></figure></div>
   </div>
-
-  <h2>Limitations</h2>
-  <div class="grid g2" style="margin-top:12px">
-    <div class="card orange"><h3>Running (gallop) is not solved</h3>
-      <p>The same pipeline on the animals' Run cycle (3× faster, with a flight phase) learns only for 2 s rollouts. Over 3 s, the gallop is chaotic in the controller weights, and the gradients stop pointing downhill, even with truncated back-propagation. Gradient smoothing over many perturbed rollouts, or a short-horizon actor-critic (SHAC), are the next things to try.</p></div>
-    <figure><video src="assets/zebra_run_attempt.mp4" controls loop muted playsinline preload="metadata"></video><p class="cap">Best gallop attempt (zebra): the artist's run cycle | physics. Fast, but not a gallop.</p></figure>
-  </div>
-  <ul style="margin-top:14px">
-    <li>The horse stays about 7 cm from the artist after 4 s, and some torso jitter remains above the artist's level (cow 0.87 vs 0.49 m/s²).</li>
-    <li>Foot slip is reported but not used as a headline metric, because the artist's own cycle, carried forward at constant speed, slides 0.26–0.33 m/s.</li>
-  </ul>
-  <button class="demo-btn" data-goto="demo">Open the live demo →</button>
+  <button class="demo-btn" data-goto="demo">Live demo →</button>
 </div></section>
 
 <!-- ======================= 4 · LIVE DEMO (viewer) ======================= -->
 <div class="panel">
   <h1>Live demo</h1>
-  <p class="lead">Muscle-driven voxel soft bodies, simulated live in your browser with the trained controllers (Δt = 1 ms).</p>
+  <p class="lead">Trained controllers, simulated live in the browser.</p>
   <select id="animal" aria-label="Animal"></select>
   <div class="row" style="margin-top:10px">
     <button id="play" class="primary">Pause</button><button id="reset">Reset</button><button id="push">Push</button>
@@ -306,7 +262,7 @@
   <div>Simulation speed <b id="rt">–</b></div>
   <div>Frame rate <b id="fps">–</b></div>
 </div>
-<div class="legend">Solid: physics simulation. Translucent blue: the artist’s keyframed walk cycle, carried forward at its implied speed. In the lattice view, springs are coloured by strain: blue compressed, orange stretched. The horse and zebra controllers were fine-tuned with random sideways pushes. At the default push strength (0.2 m/s), none of the three falls, wherever in the gait the push lands, even after two pushes in a row.</div>
+<div class="legend">Solid: physics · translucent blue: artist. Lattice view: blue = compressed, orange = stretched.</div>
 <script>
   // tabs: 1-4 / arrow keys / buttons; the simulation pauses while a slide tab is shown (see app.js)
   (function () {
